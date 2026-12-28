@@ -85,6 +85,11 @@ svg { display: block; width: 100%; height: auto; }
 .title-strip { padding: 40px 0; border-bottom: 2px solid var(--ink); }
 .title-strip .section-head { margin-bottom: 0; margin-top: 0; }
 
+/* ---------- "One team" block on the home page ---------- */
+.statement { display: grid; gap: 20px; }
+.statement div { display: grid; gap: 16px; align-content: start; }
+.statement p { font-size: 1.25rem; }
+
 /* ---------- 5. Drawings: shared line styles ---------- */
 .ln { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .faint { opacity: .38; }
@@ -197,6 +202,7 @@ legend { padding: 0; margin-bottom: 6px; }
   .section-head { margin-bottom: 48px; }
   .title-strip { padding: 64px 0; }
   /* Twelve columns. The photo and words share two of them, which makes the overlap. */
+  .statement { grid-template-columns: 1fr 1fr; gap: 56px; }
   .intro { grid-template-columns: 1.6fr 1fr 1.2fr; gap: 56px; }
   .intro-text { grid-column: auto; }
   .showcase { gap: 120px; }
