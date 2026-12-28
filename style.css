@@ -96,28 +96,17 @@ svg { display: block; width: 100%; height: auto; }
 .centred { justify-items: center; text-align: center; }
 #services { overflow-x: clip; } /* Hides the edge of a photo while it slides in. */
 .showcase { display: grid; gap: 88px; margin: 0; padding: 0; list-style: none; }
-.panel { display: grid; gap: 24px; justify-items: center; align-content: center; text-align: center; }
+.showcase li { display: grid; gap: 24px; justify-items: center; text-align: center; }
 .showcase img {
-  display: block; width: 100%; max-width: min(960px, 92vh); height: auto;
+  display: block; width: 100%; max-width: min(960px, 92vh); height: auto; /* vh keeps the name on screen under the photo */
   /* scroll.js changes --away from 1 (just coming into view) to 0 (in the centre). */
   transform: translateX(calc(var(--away, 0) * var(--from, -1) * 40vw)) scale(calc(1 - var(--away, 0) * .25));
 }
 .showcase li:nth-child(even) img { --from: 1; } /* Every second photo comes from the right. */
-.panel-text { display: grid; gap: 12px; justify-items: center; }
+.showcase div { display: grid; gap: 12px; justify-items: center; }
 .showcase h3 { font-size: clamp(2.75rem, 11vw, 5rem); }
-.showcase p { max-width: 44ch; text-wrap: balance; font-size: clamp(1.25rem, 2.2vw, 1.625rem); line-height: 1.45; }
+.showcase p { max-width: 34ch; font-size: clamp(1.25rem, 2.2vw, 1.625rem); line-height: 1.45; }
 .showcase .trade { font-weight: 600; }
-
-/* scroll.js adds "pinned" when every service fits on the screen.
-   Each service is taller than the screen, and its panel stays still while you scroll past.
-   170 means it holds for 70% of a screen. Use a bigger number to hold it for longer. */
-.showcase.pinned { gap: 0; }
-.showcase.pinned li { min-height: 170vh; min-height: 170svh; }
-.showcase.pinned .panel {
-  position: sticky; top: var(--header, 70px);
-  min-height: calc(100vh - var(--header, 70px)); min-height: calc(100svh - var(--header, 70px));
-}
-.showcase.pinned img { max-width: min(960px, calc((100vh - 400px) * 1.5)); } /* Leaves room for the words. */
 
 .credits { margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 1rem; color: var(--grey); }
 .credits h3 { font-size: 1.25rem; margin-bottom: 6px; }
@@ -192,7 +181,7 @@ legend { padding: 0; margin-bottom: 6px; }
   .section-head { margin-bottom: 48px; }
   .title-strip { padding: 64px 0; }
   .showcase { gap: 150px; }
-  .panel { gap: 28px; }
+  .showcase li { gap: 36px; }
   .menu-button { display: none !important; }
   .menu, .menu.open { display: flex; gap: 26px; position: static; padding: 0; border: 0; margin-right: 18px; }
   .hero { display: grid; grid-template-columns: 1fr 48%; min-height: 610px; }
