@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Us | Pegline Surveys, Gold Coast</title>
+  <meta name="description" content="Meet the surveyor behind Pegline Surveys and see how a survey works, from your first call to finished plans.">
+  <meta property="og:title" content="About Us | Pegline Surveys, Gold Coast">
+  <meta property="og:description" content="Meet the surveyor behind Pegline Surveys and see how a survey works, from your first call to finished plans.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_AU">
+
+  <!-- This is a sample site, so ask search engines not to list it. -->
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip button" href="#main">Skip to content</a>
+
+  <!-- Shapes drawn once here, then reused below with <use>. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="logo-mark" viewBox="0 0 64 64">
+      <!-- A survey peg with a painted top, on a string line -->
+      <path fill="currentColor" d="M22 22h20v26L32 62 22 48z"/>
+      <path fill="var(--accent)" d="M22 4h20v14H22z"/>
+      <path fill="currentColor" d="M0 29h18v5H0zM46 29h18v5H46z"/>
+    </symbol>
+  </svg>
+
+  <!-- NOTICE: tells visitors this isn't a real business -->
+  <div class="notice"><p class="wrap">Sample website for a made-up business. Built as web design practice.</p></div>
+
+  <!-- HEADER: the same on every page, except aria-current marks the page you're on -->
+  <header class="header">
+    <div class="wrap">
+      <a class="logo" href="index.html" aria-label="Pegline Surveys, home">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#logo-mark"/></svg>
+        <span><span>Pegline</span> <span>Surveys</span></span>
+      </a>
+      <button class="button menu-button" type="button" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
+      <nav class="menu open" id="menu" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="about.html" aria-current="page">About us</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact us</a>
+      </nav>
+      <a class="button main" href="tel:+61491570006">Call</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- PAGE TITLE -->
+    <section class="section title-strip">
+      <div class="wrap section-head">
+        <h1 class="page-title">About us</h1>
+        <p>Meet the person who'll survey your land, and see what happens from first call to finished plans.</p>
+      </div>
+    </section>
+
+    <!-- WHO YOU'LL DEAL WITH -->
+    <section class="section" id="about">
+      <div class="wrap person">
+        <div class="portrait">
+          <svg viewBox="0 0 320 300" role="img" aria-label="Space for a photo of the lead surveyor">
+            <path class="ln faint" d="M0 0l320 300M320 0 0 300"/>
+            <rect x="62" y="128" width="196" height="44" fill="var(--mist)"/>
+            <text class="plan-text" x="160" y="156" text-anchor="middle" style="font-size:18px">Surveyor's photo here</text>
+          </svg>
+        </div>
+        <div class="person-text">
+          <h2>Who you'll deal with</h2>
+          <h3>Alex Sample, lead surveyor</h3>
+          <p>Alex is made up. On a real site, this is where you'd read who will visit your land, how long they've been surveying and the jobs they do most.</p>
+          <p><a href="https://sbq.com.au/find-a-surveyor/">Check a surveyor on the Surveyors Board of Queensland register</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section mist" id="steps">
+      <div class="wrap">
+        <div class="section-head"><h2>How it works</h2></div>
+        <ol class="steps">
+          <li><h3>Tell us the job</h3><p>Call or send the form with the address and what you're planning.</p></li>
+          <li><h3>Get a quote</h3><p>We confirm which survey you need, the price and a likely date.</p></li>
+          <li><h3>We visit the site</h3><p>We measure and mark what's needed. We'll ask about access first.</p></li>
+          <li><h3>Get your plans</h3><p>We send the finished plans and explain anything that isn't clear.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- NEXT STEP -->
+    <section class="section dark next">
+      <div class="wrap">
+        <h2>Ready to start?</h2>
+        <p>Send us the job address and we'll take it from there.</p>
+        <div class="actions"><a class="button main" href="contact.html">Request a quote</a></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER: the same on every page -->
+  <footer class="footer dark">
+    <div class="wrap">
+      <p><strong>Pegline Surveys</strong></p>
+      <p>A made-up business. A real one would show its ABN and registration here.</p>
+      <p>Land surveying across the Gold Coast, Queensland</p>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html" aria-current="page">About us</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact us</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="menu.js"></script>
+</body>
+</html>

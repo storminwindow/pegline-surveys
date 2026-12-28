@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Pegline Surveys | Request a Quote</title>
+  <meta name="description" content="Call or email Pegline Surveys, or send the job details for a land survey quote on the Gold Coast.">
+  <meta property="og:title" content="Contact Pegline Surveys | Request a Quote">
+  <meta property="og:description" content="Call or email Pegline Surveys, or send the job details for a land survey quote on the Gold Coast.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_AU">
+
+  <!-- This is a sample site, so ask search engines not to list it. -->
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip button" href="#main">Skip to content</a>
+
+  <!-- Shapes drawn once here, then reused below with <use>. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="logo-mark" viewBox="0 0 64 64">
+      <!-- A survey peg with a painted top, on a string line -->
+      <path fill="currentColor" d="M22 22h20v26L32 62 22 48z"/>
+      <path fill="var(--accent)" d="M22 4h20v14H22z"/>
+      <path fill="currentColor" d="M0 29h18v5H0zM46 29h18v5H46z"/>
+    </symbol>
+  </svg>
+
+  <!-- NOTICE: tells visitors this isn't a real business -->
+  <div class="notice"><p class="wrap">Sample website for a made-up business. Built as web design practice.</p></div>
+
+  <!-- HEADER: the same on every page, except aria-current marks the page you're on -->
+  <header class="header">
+    <div class="wrap">
+      <a class="logo" href="index.html" aria-label="Pegline Surveys, home">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#logo-mark"/></svg>
+        <span><span>Pegline</span> <span>Surveys</span></span>
+      </a>
+      <button class="button menu-button" type="button" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
+      <nav class="menu open" id="menu" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="about.html">About us</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html" aria-current="page">Contact us</a>
+      </nav>
+      <a class="button main" href="tel:+61491570006">Call</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- CONTACT -->
+    <section class="section dark" id="contact">
+      <div class="wrap contact">
+        <div class="contact-details">
+          <h1 class="page-title">Contact us</h1>
+          <p>Call us, or fill in the form and tell us how you'd like to hear back.</p>
+          <dl>
+            <div><dt>Phone</dt><dd><a class="phone-big" id="phone-link" href="tel:+61491570006">0491 570 006</a></dd></div>
+            <div><dt>Email</dt><dd><a id="email-link" href="mailto:hello@example.com">hello@example.com</a></dd></div>
+            <div><dt>Hours</dt><dd>Monday to Friday, 7am to 4pm</dd></div>
+            <div><dt>Area</dt><dd>Across the Gold Coast</dd></div>
+          </dl>
+        </div>
+
+        <form id="quote-form" action="mailto:hello@example.com" method="post" enctype="text/plain">
+          <h2 class="small-title">Request a quote</h2>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="Name" type="text" autocomplete="name" maxlength="80" required aria-describedby="name-error">
+            <p class="error" id="name-error"></p>
+          </div>
+          <fieldset>
+            <legend>How should we get back to you?</legend>
+            <div class="choices">
+              <label><input type="radio" name="Reply by" value="Phone call" checked> Phone call</label>
+              <label><input type="radio" name="Reply by" value="Text"> Text</label>
+              <label><input type="radio" name="Reply by" value="Email"> Email</label>
+            </div>
+          </fieldset>
+          <div class="pair">
+            <div class="field">
+              <label for="phone">Phone <span id="phone-optional"></span></label>
+              <input id="phone" name="Phone" type="tel" autocomplete="tel" maxlength="24" aria-describedby="phone-error">
+              <p class="error" id="phone-error"></p>
+            </div>
+            <div class="field">
+              <label for="email">Email <span id="email-optional"></span></label>
+              <input id="email" name="Email" type="email" autocomplete="email" maxlength="120" aria-describedby="email-error">
+              <p class="error" id="email-error"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="address">Job address</label>
+            <input id="address" name="Job address" type="text" autocomplete="street-address" maxlength="160" required aria-describedby="address-hint address-error">
+            <p class="hint" id="address-hint">Street and suburb</p>
+            <p class="error" id="address-error"></p>
+          </div>
+          <div class="pair">
+            <div class="field">
+              <label for="survey">Survey type</label>
+              <select id="survey" name="Survey type">
+                <option>Not sure</option>
+                <option>Identification (boundary)</option>
+                <option>Contour and detail</option>
+                <option>Construction set-out</option>
+                <option>Subdivision</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="lot-plan">Lot and plan number <span>(optional)</span></label>
+              <input id="lot-plan" name="Lot and plan" type="text" maxlength="60">
+            </div>
+          </div>
+          <div class="field">
+            <label for="message">About the job <span>(optional)</span></label>
+            <textarea id="message" name="Message" rows="4" maxlength="1000" aria-describedby="message-hint"></textarea>
+            <p class="hint" id="message-hint">What are you planning, and is there a deadline?</p>
+          </div>
+          <button class="button main" type="submit">Write my email</button>
+          <p class="hint">This is a sample form, so nobody receives your request. It checks your answers, then opens your email app with the message filled in.</p>
+          <p class="status" id="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER: the same on every page -->
+  <footer class="footer dark">
+    <div class="wrap">
+      <p><strong>Pegline Surveys</strong></p>
+      <p>A made-up business. A real one would show its ABN and registration here.</p>
+      <p>Land surveying across the Gold Coast, Queensland</p>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About us</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html" aria-current="page">Contact us</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="menu.js"></script>
+  <script src="form.js"></script>
+</body>
+</html>
