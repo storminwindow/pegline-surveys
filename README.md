@@ -9,7 +9,7 @@ A sample website for a made-up land surveying business, built as web design prac
 - `style.css`: the look of every page
 - `menu.js`: the phone menu
 - `form.js`: the quote form checks
-- `scroll.js`: slides the Services photos in as you scroll
+- `scroll.js`: slides the Services photos in as you scroll, then holds them
 - `images/`: photos, credited on the Services page (CC BY 2.0)
 
 The phone number and email are samples and don't reach anyone.
