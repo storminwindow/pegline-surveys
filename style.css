@@ -217,13 +217,13 @@ legend { padding: 0; margin-bottom: 6px; }
 .footer .wrap { display: grid; gap: 10px; }
 .footer a { display: inline-flex; align-items: center; min-height: 44px; }
 
-/* ---------- Home page: fade and drop in ----------
+/* ---------- Home and top of About us: fade and drop in ----------
    --drop is how far each part falls. Try 15px for less or 60px for more. */
 :root { --drop: 32px; }
 @keyframes drop-in { from { opacity: 0; transform: translateY(calc(var(--drop) * -1)); } }
 /* The opening plays as soon as the page loads, one part after another. */
-.hero-text > *, .hero-plan img { animation: drop-in .8s ease-out both; }
-.hero-text > :nth-child(2) { animation-delay: .15s; }
+.hero-text > *, .hero-plan img, .opening > * { animation: drop-in .8s ease-out both; }
+.hero-text > :nth-child(2), .opening > :nth-child(2) { animation-delay: .15s; }
 .hero-text > :nth-child(3) { animation-delay: .3s; }
 .hero-plan img { animation-delay: .2s; }
 /* The rest waits until you scroll to it. reveal.js adds "landed". */
@@ -232,6 +232,9 @@ legend { padding: 0; margin-bottom: 6px; }
 .trust li:nth-child(2) { animation-delay: .15s; }
 .trust li:nth-child(3) { animation-delay: .3s; }
 .trust li:nth-child(4) { animation-delay: .45s; }
+.intro > :nth-child(2) { animation-delay: .15s; }
+.intro > :nth-child(3) { animation-delay: .3s; }
+.intro > :nth-child(4) { animation-delay: .45s; }
 
 /* ---------- 12. Bigger screens: phone styles above, extra room below ---------- */
 @media (min-width: 700px) {
@@ -282,7 +285,7 @@ legend { padding: 0; margin-bottom: 6px; }
   .contact { grid-template-columns: 1fr 1.45fr; gap: 72px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-text > *, .hero-plan img { animation: none; }
+  .hero-text > *, .hero-plan img, .opening > * { animation: none; }
   html { scroll-behavior: auto; }
   .showcase img, .words, .projects img, .about-job { transform: none; } /* Fade in without moving. */
 }

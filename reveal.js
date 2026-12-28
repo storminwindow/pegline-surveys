@@ -1,6 +1,6 @@
-// ---------- Home page: fade and drop in, and count up the years ----------
+// ---------- Home and top of About us: fade and drop in, and count up the years ----------
 // style.css does the fading and dropping. This file decides when each part starts.
-const parts = document.querySelectorAll(".trust li, .statement > *, .jobs-head, .jobs, .more, .next .wrap > *");
+const parts = document.querySelectorAll(".trust li, .statement > *, .jobs-head, .jobs, .more, #work + .next .wrap > *, .intro > *");
 const years = document.querySelector(".count");
 const lessMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
