@@ -102,20 +102,15 @@ svg { display: block; width: 100%; height: auto; }
 .showcase p { font-size: clamp(1.1875rem, 1.8vw, 1.375rem); }
 .showcase .trade { font-weight: 600; }
 
-/* The slide-in. scroll.js adds "ready" to the list, then "arrived" to each service
-   the first time you reach it. "arrived" is never removed, so everything stays put.
-   --side is the direction the photo comes from: -1 is left, 1 is right. */
-.showcase { --slide: 120px; }
+/* The drift. scroll.js changes --apart from 1 (far apart) to 0 (together) as you scroll.
+   --side is where the photo comes from: -1 is left, 1 is right. The words come from the other side.
+   --distance is how far apart they start. 50vw is half the width of the screen. */
+.showcase { --distance: 50vw; }
 .showcase li { --side: -1; }
 .showcase li:nth-child(even) { --side: 1; }
-.ready img, .ready .words, .ready .words > * { opacity: 0; }
-.ready img { transform: translateX(calc(var(--side) * var(--slide))); }
-.ready .words { transform: translateX(calc(var(--side) * -1 * var(--slide))); }
-.ready .words > * { transform: translateY(-20px); }
-.ready .arrived img, .ready .arrived .words, .ready .arrived .words > * { opacity: 1; transform: none; transition: transform .9s ease-out, opacity .9s ease-out; }
-.ready .arrived .words { transition-delay: .2s; } /* The words follow the photo. */
-.ready .arrived .words > * { transition-delay: .6s; }
-.ready .arrived .words > :last-child { transition-delay: .8s; }
+.showcase img, .words { opacity: calc(1 - var(--apart, 0) * .9); transition: transform .35s ease-out, opacity .35s ease-out; }
+.showcase img { transform: translateX(calc(var(--apart, 0) * var(--side) * var(--distance))); }
+.words { transform: translateX(calc(var(--apart, 0) * var(--side) * -1 * var(--distance))); }
 
 .credits { margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 1rem; color: var(--grey); }
 .credits h3 { font-size: 1.25rem; margin-bottom: 6px; }
@@ -190,7 +185,7 @@ legend { padding: 0; margin-bottom: 6px; }
   .section-head { margin-bottom: 48px; }
   .title-strip { padding: 64px 0; }
   /* Twelve columns. The photo and words share two of them, which makes the overlap. */
-  .showcase { --slide: 260px; gap: 120px; }
+  .showcase { gap: 120px; }
   .showcase li { display: grid; grid-template-columns: repeat(12, 1fr); align-items: center; }
   .showcase img { grid-area: 1 / 1 / 2 / 9; }
   .showcase .words, .showcase li:nth-child(even) .words { grid-area: 1 / 7 / 2 / 13; margin: 0; padding: 44px 44px 48px; }
@@ -210,4 +205,5 @@ legend { padding: 0; margin-bottom: 6px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .draw { animation: none; }
+  .showcase img, .words { transform: none; } /* Fade in without moving. */
 }
