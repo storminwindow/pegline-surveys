@@ -14,7 +14,7 @@
   <meta name="robots" content="noindex">
 
   <!-- Raise the ?v= number after changing a file, so browsers fetch the new one. -->
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
   <a class="skip button" href="#main">Skip to content</a>
@@ -77,84 +77,82 @@
           <p>Our aim is simple: accurate measurements, ready when the crew needs them.</p>
         </div>
       </div>
-      <div class="wrap">
-        <details class="credits">
-          <summary>Photo credits</summary>
-          <p>Used under <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>:</p>
-          <ul>
-            <li><a href="https://www.flickr.com/photos/oregondot/2930364016">Survey equipment</a> by Oregon Department of Transportation</li>
-          </ul>
-        </details>
-      </div>
     </section>
 
-    <!-- COMPLETED WORK: the same projects are on about.html
-         To add a job: copy one <article>...</article> block, paste it below, and change the words.
-         To use a photo: replace the <svg>...</svg> with
-         <img src="images/motorway.jpg" width="800" height="600" loading="lazy" alt="Describe what the photo shows"> -->
+    <!-- COMPLETED WORK: the same projects are on about.html, with more detail.
+         To add one: copy an <li>...</li> block, paste it below, and change the photo and words.
+         slider.js makes the row draggable and works the arrows. -->
     <section class="section mist" id="work">
       <div class="wrap">
-        <div class="section-head">
-          <h2>Completed work</h2>
-          <p>Three made-up projects, showing how real ones would look.</p>
+        <div class="section-head jobs-head">
+          <div>
+            <h2 id="work-title">Completed work</h2>
+            <p>Seven made-up projects, showing how real ones would look. Drag or swipe across to see them all.</p>
+          </div>
+          <div class="arrows" hidden>
+            <button class="button" type="button" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+            <button class="button" type="button" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
+          </div>
         </div>
-        <div class="jobs">
-          <article class="job">
-            <div class="picture dark">
-              <svg viewBox="0 0 320 240" role="img" aria-label="Plan of a motorway crossing another road, with its centre line marked out">
-                <path class="ln faint" d="M0 60C80 10 120 60 190 20S290 10 320 30M0 226c70-40 130 10 200-24s90-10 120-20"/>
-                <path class="ln" d="M0 150C90 150 200 130 320 76M0 178C96 178 210 158 320 106M132 0c10 80 14 160 2 240M156 0c10 80 14 160 2 240"/>
-                <path class="ln" d="M160 60c4 50 40 60 100 44M128 208c0-26-30-34-80-30"/>
-                <path class="ln hot" stroke-dasharray="16 11" d="M0 164C93 164 205 144 320 91"/>
-                <g class="dot"><circle cx="50" cy="162" r="7"/><circle cx="146" cy="149" r="7"/><circle cx="250" cy="119" r="7"/></g>
-              </svg>
-            </div>
+        <ul class="jobs" tabindex="0" aria-labelledby="work-title">
+          <li class="job">
+            <img src="images/motorway.jpg" width="900" height="600" alt="Excavator working behind a concrete barrier beside a highway" draggable="false">
             <h3>Ridgeline Motorway Extension</h3>
-            <dl>
-              <div><dt>The project</dt><dd>A 4 km motorway extension with two interchanges and a bridge over a rail yard.</dd></div>
-              <div><dt>Our part</dt><dd>Set-out for the earthworks and bridges, with checks at each stage.</dd></div>
-            </dl>
-          </article>
-          <article class="job">
-            <div class="picture dark">
-              <svg viewBox="0 0 320 240" role="img" aria-label="Plan of railway tracks branching into sidings beside a workshop">
-                <path fill="none" stroke="currentColor" stroke-width="26" stroke-dasharray="3 10" opacity=".38" d="M96 172C160 150 160 92 226 92H320"/>
-                <path fill="none" stroke="currentColor" stroke-width="15" d="M96 172C160 150 160 92 226 92H320"/>
-                <path fill="none" stroke="var(--navy)" stroke-width="11" d="M96 172C160 150 160 92 226 92H320"/>
-                <path fill="none" stroke="currentColor" stroke-width="26" stroke-dasharray="3 10" opacity=".38" d="M20 200C100 200 100 146 170 146H320"/>
-                <path fill="none" stroke="currentColor" stroke-width="15" d="M20 200C100 200 100 146 170 146H320"/>
-                <path fill="none" stroke="var(--navy)" stroke-width="11" d="M20 200C100 200 100 146 170 146H320"/>
-                <path fill="none" stroke="currentColor" stroke-width="26" stroke-dasharray="3 10" opacity=".38" d="M0 200H320"/>
-                <path fill="none" stroke="currentColor" stroke-width="15" d="M0 200H320"/>
-                <path fill="none" stroke="var(--navy)" stroke-width="11" d="M0 200H320"/>
-                <path class="ln" d="M196 28h104v34H196zM230 28v34M264 28v34"/>
-                <path class="ln hot" d="M20 200C100 200 100 146 170 146H320"/>
-                <g class="dot"><circle cx="40" cy="199" r="7"/><circle cx="170" cy="146" r="7"/><circle cx="270" cy="146" r="7"/></g>
-              </svg>
-            </div>
+            <p class="trade">Road</p>
+            <p>A 4 km motorway extension with two interchanges, a bridge over a rail yard and a wider connecting road.</p>
+          </li>
+          <li class="job">
+            <img src="images/power-depot.jpg" width="900" height="600" alt="Drilling rig boring foundation holes, with electrical equipment behind it" draggable="false">
+            <h3>Power Network Depot</h3>
+            <p class="trade">Building</p>
+            <p>One new depot replacing several older ones, with offices, workshops and parking for a large vehicle fleet.</p>
+          </li>
+          <li class="job">
+            <img src="images/rail-yard.jpg" width="900" height="600" alt="Wide rail yard with many tracks and a line of freight wagons" draggable="false">
             <h3>Rail Maintenance Yard</h3>
-            <dl>
-              <div><dt>The project</dt><dd>A new yard beside a working freight line, with sidings and a workshop.</dd></div>
-              <div><dt>Our part</dt><dd>Track set-out and level checks, planned around passing trains.</dd></div>
-            </dl>
-          </article>
-          <article class="job">
-            <div class="picture dark">
-              <svg viewBox="0 0 320 240" role="img" aria-label="Side view of a pipeline running below hilly ground">
-                <path class="ln faint" d="M20 96V210M66 70V210M112 88V210M158 122V210M204 104V210M250 62V210M300 80V210"/>
-                <path class="ln" d="M20 210H300M20 96C40 78 50 70 66 70S96 78 112 88s28 34 46 34 30-6 46-18 30-42 46-42 34 8 50 18"/>
-                <path class="ln hot" d="M20 134 112 128 158 156 250 112 300 118"/>
-                <g class="dot"><circle cx="20" cy="134" r="7"/><circle cx="112" cy="128" r="7"/><circle cx="158" cy="156" r="7"/><circle cx="250" cy="112" r="7"/><circle cx="300" cy="118" r="7"/></g>
-              </svg>
-            </div>
+            <p class="trade">Rail</p>
+            <p>A new yard beside a working freight line, with sidings, overhead cranes, storage and a workshop.</p>
+          </li>
+          <li class="job">
+            <img src="images/pipeline.jpg" width="900" height="600" alt="Worker beside a large black pipeline being laid above ground" draggable="false">
             <h3>Hinterland Water Pipeline</h3>
-            <dl>
-              <div><dt>The project</dt><dd>A 30 km pipeline linking small towns to a larger water supply.</dd></div>
-              <div><dt>Our part</dt><dd>A survey of the full route, pipe set-out and trench volumes.</dd></div>
-            </dl>
-          </article>
-        </div>
+            <p class="trade">Civil</p>
+            <p>A 30 km pipeline linking small towns to a larger water supply.</p>
+          </li>
+          <li class="job">
+            <img src="images/culvert.jpg" width="900" height="600" alt="Three round culverts carrying a creek under a road" draggable="false">
+            <h3>Heron Creek Drainage Upgrade</h3>
+            <p class="trade">Drainage</p>
+            <p>A two-stage job: relining an open drain, then replacing the culvert under a busy road.</p>
+          </li>
+          <li class="job">
+            <img src="images/community-centre.jpg" width="573" height="382" alt="Modern building entrance with a timber roof, glass doors and flowers" draggable="false">
+            <h3>Community Support Centre</h3>
+            <p class="trade">Building</p>
+            <p>A small, purpose-built centre with private rooms, shared spaces and a garden.</p>
+          </li>
+          <li class="job">
+            <img src="images/town-mall.jpg" width="900" height="600" alt="Wide paved walking street lined with trees" draggable="false">
+            <h3>Town Centre Mall Upgrade</h3>
+            <p class="trade">Public space</p>
+            <p>A refreshed pedestrian mall with new paving, seating, trees and space for events.</p>
+          </li>
+        </ul>
         <p class="more"><a class="button" href="about.html#projects">See all projects</a></p>
+        <details class="credits">
+          <summary>Photo credits</summary>
+          <p>Cropped, and used under <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>:</p>
+          <ul>
+            <li><a href="https://www.flickr.com/photos/oregondot/2930364016">Survey equipment</a> by Oregon Department of Transportation</li>
+            <li><a href="https://www.flickr.com/photos/blmurch/194363767">Road construction</a> by Beatrice Murch</li>
+            <li><a href="https://www.flickr.com/photos/westernareapower/8816003440">ED5_substation_042513_b</a> by Western Area Power</li>
+            <li><a href="https://www.flickr.com/photos/davebloggs007/8466355822">Rail Yard Vancouver docks.</a> by Thank you for visiting my page</li>
+            <li><a href="https://www.flickr.com/photos/woodhead/6971217881">Pipeline</a> by jasonwoodhead23</li>
+            <li><a href="https://www.flickr.com/photos/48722974@N07/4523319559">Stormwater dischrage into marsh</a> by eutrophication&amp;hypoxia</li>
+            <li><a href="https://www.flickr.com/photos/arbron/21687763145">Angus Glen Community Centre</a> by Jeff Hitchcock</li>
+            <li><a href="https://www.flickr.com/photos/38607288@N03/4072160371">Madrid Pedestrian Zone_Oct09-mk</a> by EURIST e.V.</li>
+          </ul>
+        </details>
       </div>
     </section>
 
@@ -183,6 +181,7 @@
     </div>
   </footer>
 
-  <script src="menu.js?v=7"></script>
+  <script src="menu.js?v=8"></script>
+  <script src="slider.js?v=8"></script>
 </body>
 </html>

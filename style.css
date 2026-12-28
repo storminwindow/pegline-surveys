@@ -95,13 +95,6 @@ svg { display: block; width: 100%; height: auto; }
 .statement img, .intro img { display: block; width: 100%; height: auto; }
 .statement p { font-size: 1.25rem; }
 
-/* ---------- 5. Drawings: shared line styles ---------- */
-.ln { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.faint { opacity: .38; }
-.hot { stroke: var(--accent); stroke-width: 5; }
-.dot { fill: var(--accent); }
-.plan-text { fill: currentColor; font: 15px var(--body); }
-
 /* ---------- 6. Services: photo and words, swapping sides each time ---------- */
 #services { overflow-x: clip; } /* Hides anything still off to the side before it slides in. */
 .showcase { display: grid; gap: 64px; margin: 0; padding: 0; list-style: none; }
@@ -128,13 +121,27 @@ svg { display: block; width: 100%; height: auto; }
 .credits summary::-webkit-details-marker { display: none; }
 .credits ul { margin: 4px 0 0; padding: 0; list-style: none; }
 
-/* ---------- 7. Completed work ---------- */
-.jobs { display: grid; gap: 36px; }
-.job { display: grid; gap: 14px; align-content: start; }
-.job .picture img { display: block; width: 100%; height: auto; }
-.job dl { display: grid; gap: 10px; margin: 0; }
-.job dt { font-weight: 700; }
-.more { margin-top: 40px; }
+/* ---------- 7. Completed work: a row you can drag, swipe or scroll ---------- */
+.jobs-head > div:first-child { display: grid; gap: 12px; }
+.jobs {
+  --across: 1.2; /* How many projects fit across the screen. The extra .2 hints there's more. */
+  display: grid; grid-auto-flow: column; gap: 24px;
+  grid-auto-columns: calc((100% - 24px * (var(--across) - 1)) / var(--across));
+  margin: 0; padding: 0 0 20px; list-style: none;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+  scrollbar-width: thin; scrollbar-color: var(--navy) var(--line);
+  cursor: grab;
+}
+.jobs.dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.job { display: grid; gap: 10px; align-content: start; scroll-snap-align: start; }
+.job img { display: block; width: 100%; height: auto; margin-bottom: 6px; }
+.job .trade { font-weight: 600; }
+.arrows { display: flex; gap: 8px; }
+.arrows[hidden] { display: none; }
+.arrows .button { width: 48px; padding: 0; }
+.arrows svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.arrows [aria-disabled="true"] { opacity: .35; cursor: default; }
+.more { margin-top: 28px; }
 .job dd { margin: 0; }
 
 /* ---------- 8. About us: intro, projects and steps ---------- */
@@ -204,7 +211,8 @@ legend { padding: 0; margin-bottom: 6px; }
 
 /* ---------- 12. Bigger screens: phone styles above, extra room below ---------- */
 @media (min-width: 700px) {
-  .jobs { grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+  .jobs { --across: 3; }
+  .jobs-head { grid-template-columns: 1fr auto; align-items: end; }
   .steps { grid-template-columns: 1fr 1fr; gap: 40px 48px; }
   .intro { grid-template-columns: 1fr 1fr; gap: 48px; }
   .intro-text { align-content: center; }
