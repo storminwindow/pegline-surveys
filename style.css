@@ -104,18 +104,19 @@ svg { display: block; width: 100%; height: auto; }
 
 /* The drift. scroll.js changes --apart from 1 (far apart) to 0 (together) as you scroll.
    --side is where the photo comes from: -1 is left, 1 is right. The words come from the other side.
-   --distance is how far apart they start. 50vw is half the width of the screen. */
-.showcase { --distance: 50vw; }
+   --distance is how far apart they start. 30vw is just under a third of the screen's width. */
+.showcase { --distance: 30vw; }
 .showcase li { --side: -1; }
 .showcase li:nth-child(even) { --side: 1; }
 .showcase img, .words { opacity: calc(1 - var(--apart, 0) * .9); transition: transform .35s ease-out, opacity .35s ease-out; }
 .showcase img { transform: translateX(calc(var(--apart, 0) * var(--side) * var(--distance))); }
 .words { transform: translateX(calc(var(--apart, 0) * var(--side) * -1 * var(--distance))); }
 
-.credits { margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 1rem; color: var(--grey); }
-.credits h3 { font-size: 1.25rem; margin-bottom: 6px; }
-.credits ul { margin: 8px 0 0; padding-left: 20px; }
-.credits li { padding: 4px 0; }
+/* Small and in the corner. Click to open the list. */
+.credits { width: fit-content; margin: 40px 0 -40px auto; color: var(--grey); font-size: .8125rem; text-align: right; }
+.credits summary { display: flex; align-items: center; justify-content: flex-end; min-height: 44px; cursor: pointer; list-style: none; text-decoration: underline; text-underline-offset: 3px; }
+.credits summary::-webkit-details-marker { display: none; }
+.credits ul { margin: 4px 0 0; padding: 0; list-style: none; }
 
 /* ---------- 7. Completed work ---------- */
 .jobs { display: grid; gap: 36px; }
