@@ -127,10 +127,19 @@ svg { display: block; width: 100%; height: auto; }
 .job dt { font-weight: 700; }
 .job dd { margin: 0; }
 
-/* ---------- 8. People and steps ---------- */
-.person { display: grid; gap: 28px; }
-.portrait { background: var(--mist); max-width: 340px; }
-.person-text { display: grid; gap: 16px; align-content: center; }
+/* ---------- 8. About us: intro, projects and steps ---------- */
+.intro { display: grid; gap: 36px; }
+.intro-text { display: grid; gap: 18px; align-content: start; }
+.intro-text p { font-size: 1.25rem; }
+.intro h3 { margin-bottom: 14px; }
+.intro ul { margin: 0; padding: 0; list-style: none; }
+.intro li { padding: 12px 0; border-top: 1px solid var(--line); }
+.projects { margin: 0; padding: 0; list-style: none; border-bottom: 2px solid var(--ink); }
+.projects li { display: grid; gap: 16px; padding: 28px 0; border-top: 2px solid var(--ink); }
+.projects li > div { display: grid; gap: 10px; align-content: start; }
+.projects h3 { font-size: 2.125rem; }
+.projects .trade { font-weight: 600; }
+
 .steps { display: grid; gap: 28px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
 .steps li { display: grid; grid-template-columns: 52px 1fr; column-gap: 12px; row-gap: 6px; counter-increment: step; }
 .steps li::before { content: counter(step); grid-row: span 2; font: 700 4rem/.8 var(--heading); }
@@ -176,7 +185,9 @@ legend { padding: 0; margin-bottom: 6px; }
 @media (min-width: 700px) {
   .jobs { grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
   .steps { grid-template-columns: 1fr 1fr; gap: 40px 48px; }
-  .person { grid-template-columns: 300px 1fr; gap: 48px; }
+  .intro { grid-template-columns: 1fr 1fr; gap: 48px; }
+  .intro-text { grid-column: 1 / -1; }
+  .projects li { grid-template-columns: 1fr 1.4fr; gap: 48px; padding: 36px 0; }
   form { padding: 36px; margin: 0; }
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
 }
@@ -186,6 +197,8 @@ legend { padding: 0; margin-bottom: 6px; }
   .section-head { margin-bottom: 48px; }
   .title-strip { padding: 64px 0; }
   /* Twelve columns. The photo and words share two of them, which makes the overlap. */
+  .intro { grid-template-columns: 1.6fr 1fr 1.2fr; gap: 56px; }
+  .intro-text { grid-column: auto; }
   .showcase { gap: 120px; }
   .showcase li { display: grid; grid-template-columns: repeat(12, 1fr); align-items: center; }
   .showcase img { grid-area: 1 / 1 / 2 / 9; }
