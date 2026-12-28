@@ -108,12 +108,14 @@ svg { display: block; width: 100%; height: auto; }
 .showcase { --slide: 120px; }
 .showcase li { --side: -1; }
 .showcase li:nth-child(even) { --side: 1; }
-.ready img, .ready .words, .ready .words > * { opacity: 0; transition: transform .9s ease-out, opacity .9s ease-out; }
+.ready img, .ready .words, .ready .words > * { opacity: 0; }
 .ready img { transform: translateX(calc(var(--side) * var(--slide))); }
-.ready .words { transform: translateX(calc(var(--side) * -1 * var(--slide))); transition-delay: .2s; }
-.ready .words > * { transform: translateY(-20px); transition-delay: .6s; }
-.ready .words > :last-child { transition-delay: .8s; }
-.ready .arrived img, .ready .arrived .words, .ready .arrived .words > * { opacity: 1; transform: none; }
+.ready .words { transform: translateX(calc(var(--side) * -1 * var(--slide))); }
+.ready .words > * { transform: translateY(-20px); }
+.ready .arrived img, .ready .arrived .words, .ready .arrived .words > * { opacity: 1; transform: none; transition: transform .9s ease-out, opacity .9s ease-out; }
+.ready .arrived .words { transition-delay: .2s; } /* The words follow the photo. */
+.ready .arrived .words > * { transition-delay: .6s; }
+.ready .arrived .words > :last-child { transition-delay: .8s; }
 
 .credits { margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 1rem; color: var(--grey); }
 .credits h3 { font-size: 1.25rem; margin-bottom: 6px; }
