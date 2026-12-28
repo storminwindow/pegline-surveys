@@ -115,15 +115,6 @@ svg { display: block; width: 100%; height: auto; }
 .steps li { display: grid; grid-template-columns: 52px 1fr; column-gap: 12px; row-gap: 6px; counter-increment: step; }
 .steps li::before { content: counter(step); grid-row: span 2; font: 700 4rem/.8 var(--heading); }
 
-/* ---------- 9. Questions ---------- */
-.faq { border-bottom: 2px solid var(--ink); }
-.faq details { border-top: 2px solid var(--ink); }
-.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 10px 0; font-weight: 650; font-size: 1.125rem; cursor: pointer; list-style: none; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; font: 700 2rem/1 var(--heading); }
-.faq details[open] summary::after { content: "\2212"; }
-.faq p { padding: 0 32px 22px 0; }
-
 /* ---------- 10. Contact and form ---------- */
 .contact { display: grid; gap: 40px; }
 .contact-details { display: grid; gap: 24px; align-content: start; }
@@ -186,7 +177,6 @@ legend { padding: 0; margin-bottom: 6px; }
   .steps { grid-template-columns: repeat(4, 1fr); gap: 32px; }
   .steps li { grid-template-columns: 1fr; row-gap: 12px; align-content: start; }
   .steps li::before { grid-row: auto; }
-  .faq-layout { display: grid; grid-template-columns: 1fr 1.7fr; gap: 56px; }
   .contact { grid-template-columns: 1fr 1.45fr; gap: 72px; }
 }
 @media (prefers-reduced-motion: reduce) {
