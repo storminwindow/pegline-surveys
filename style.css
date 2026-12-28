@@ -92,21 +92,28 @@ svg { display: block; width: 100%; height: auto; }
 .dot { fill: var(--accent); }
 .plan-text { fill: currentColor; font: 15px var(--body); }
 
-/* ---------- 6. Services: big centred photos and text ---------- */
-.centred { justify-items: center; text-align: center; }
-#services { overflow-x: clip; } /* Hides the edge of a photo while it slides in. */
-.showcase { display: grid; gap: 88px; margin: 0; padding: 0; list-style: none; }
-.showcase li { display: grid; gap: 24px; justify-items: center; text-align: center; }
-.showcase img {
-  display: block; width: 100%; max-width: min(960px, 92vh); height: auto; /* vh keeps the name on screen under the photo */
-  /* scroll.js changes --away from 1 (just coming into view) to 0 (in the centre). */
-  transform: translateX(calc(var(--away, 0) * var(--from, -1) * 40vw)) scale(calc(1 - var(--away, 0) * .25));
-}
-.showcase li:nth-child(even) img { --from: 1; } /* Every second photo comes from the right. */
-.showcase div { display: grid; gap: 12px; justify-items: center; }
-.showcase h3 { font-size: clamp(2.75rem, 11vw, 5rem); }
-.showcase p { max-width: 34ch; font-size: clamp(1.25rem, 2.2vw, 1.625rem); line-height: 1.45; }
+/* ---------- 6. Services: photo and words, swapping sides each time ---------- */
+#services { overflow-x: clip; } /* Hides anything still off to the side before it slides in. */
+.showcase { display: grid; gap: 64px; margin: 0; padding: 0; list-style: none; }
+.showcase img { display: block; width: 100%; height: auto; }
+.words { position: relative; display: grid; gap: 12px; margin: -36px 0 0 20px; padding: 28px 24px 32px; background: var(--ink); color: var(--paper); }
+.showcase li:nth-child(even) .words { margin: -36px 20px 0 0; }
+.showcase h3 { font-size: clamp(2.5rem, 10vw, 3.5rem); }
+.showcase p { font-size: clamp(1.1875rem, 1.8vw, 1.375rem); }
 .showcase .trade { font-weight: 600; }
+
+/* The slide-in. scroll.js adds "ready" to the list, then "arrived" to each service
+   the first time you reach it. "arrived" is never removed, so everything stays put.
+   --side is the direction the photo comes from: -1 is left, 1 is right. */
+.showcase { --slide: 120px; }
+.showcase li { --side: -1; }
+.showcase li:nth-child(even) { --side: 1; }
+.ready img, .ready .words, .ready .words > * { opacity: 0; transition: transform .9s ease-out, opacity .9s ease-out; }
+.ready img { transform: translateX(calc(var(--side) * var(--slide))); }
+.ready .words { transform: translateX(calc(var(--side) * -1 * var(--slide))); transition-delay: .2s; }
+.ready .words > * { transform: translateY(-20px); transition-delay: .6s; }
+.ready .words > :last-child { transition-delay: .8s; }
+.ready .arrived img, .ready .arrived .words, .ready .arrived .words > * { opacity: 1; transform: none; }
 
 .credits { margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 1rem; color: var(--grey); }
 .credits h3 { font-size: 1.25rem; margin-bottom: 6px; }
@@ -180,8 +187,13 @@ legend { padding: 0; margin-bottom: 6px; }
   .section { padding: 96px 0; }
   .section-head { margin-bottom: 48px; }
   .title-strip { padding: 64px 0; }
-  .showcase { gap: 150px; }
-  .showcase li { gap: 36px; }
+  /* Twelve columns. The photo and words share two of them, which makes the overlap. */
+  .showcase { --slide: 260px; gap: 120px; }
+  .showcase li { display: grid; grid-template-columns: repeat(12, 1fr); align-items: center; }
+  .showcase img { grid-area: 1 / 1 / 2 / 9; }
+  .showcase .words, .showcase li:nth-child(even) .words { grid-area: 1 / 7 / 2 / 13; margin: 0; padding: 44px 44px 48px; }
+  .showcase li:nth-child(even) img { grid-area: 1 / 5 / 2 / 13; }
+  .showcase li:nth-child(even) .words { grid-area: 1 / 1 / 2 / 7; }
   .menu-button { display: none !important; }
   .menu, .menu.open { display: flex; gap: 26px; position: static; padding: 0; border: 0; margin-right: 18px; }
   .hero { display: grid; grid-template-columns: 1fr 48%; min-height: 610px; }
@@ -196,5 +208,4 @@ legend { padding: 0; margin-bottom: 6px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .draw { animation: none; }
-  .showcase img { transform: none; }
 }

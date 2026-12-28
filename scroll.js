@@ -1,28 +1,20 @@
-// ---------- Slide the Services photos into the centre as you scroll ----------
-// Each photo starts to one side and smaller. The further up the screen it
-// moves, the closer it gets to the centre. style.css does the actual moving.
-const showcaseItems = document.querySelectorAll(".showcase li");
-let waiting = false;
+// ---------- Services: slide each one in the first time you reach it ----------
+// This file only decides when. The movement itself is in style.css.
+const showcase = document.querySelector(".showcase");
+const prefersStill = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function movePhotos() {
-  waiting = false;
-  const screenHeight = window.innerHeight;
+// If someone has asked their device for less movement, leave everything in place.
+if (!prefersStill) {
+  showcase.classList.add("ready");
 
-  showcaseItems.forEach((item) => {
-    // 1 when the item is at the bottom of the screen, 0 once it's a third of the way down.
-    const top = item.getBoundingClientRect().top;
-    const away = (top - screenHeight * 0.3) / (screenHeight * 0.7);
-    item.style.setProperty("--away", Math.min(1, Math.max(0, away)).toFixed(3));
-  });
+  const watcher = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const alreadyPassed = entry.boundingClientRect.top < 0;
+      if (!entry.isIntersecting && !alreadyPassed) return;
+      entry.target.classList.add("arrived");
+      watcher.unobserve(entry.target); // Only once, so it stays put.
+    });
+  }, { threshold: 0.25 }); // Start when a quarter of the service is on the screen.
+
+  showcase.querySelectorAll("li").forEach((item) => watcher.observe(item));
 }
-
-// Scrolling fires very often, so only update once per screen refresh.
-function queueMove() {
-  if (waiting) return;
-  waiting = true;
-  requestAnimationFrame(movePhotos);
-}
-
-window.addEventListener("scroll", queueMove, { passive: true });
-window.addEventListener("resize", queueMove);
-movePhotos();
