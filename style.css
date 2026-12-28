@@ -92,11 +92,26 @@ svg { display: block; width: 100%; height: auto; }
 .dot { fill: var(--accent); }
 .plan-text { fill: currentColor; font: 15px var(--body); }
 
-/* ---------- 6. Services ---------- */
-.services { display: grid; margin: 0; padding: 0; list-style: none; }
-.services li { display: grid; grid-template-columns: 104px 1fr; gap: 18px; padding: 24px 0; border-top: 2px solid var(--ink); }
-.services div { display: grid; gap: 8px; align-content: start; }
-.trade { font-weight: 600; }
+/* ---------- 6. Services: big centred photos and text ---------- */
+.centred { justify-items: center; text-align: center; }
+#services { overflow-x: clip; } /* Hides the edge of a photo while it slides in. */
+.showcase { display: grid; gap: 88px; margin: 0; padding: 0; list-style: none; }
+.showcase li { display: grid; gap: 24px; justify-items: center; text-align: center; }
+.showcase img {
+  display: block; width: 100%; max-width: min(960px, 92vh); height: auto; /* vh keeps the name on screen under the photo */
+  /* scroll.js changes --away from 1 (just coming into view) to 0 (in the centre). */
+  transform: translateX(calc(var(--away, 0) * var(--from, -1) * 40vw)) scale(calc(1 - var(--away, 0) * .25));
+}
+.showcase li:nth-child(even) img { --from: 1; } /* Every second photo comes from the right. */
+.showcase div { display: grid; gap: 12px; justify-items: center; }
+.showcase h3 { font-size: clamp(2.75rem, 11vw, 5rem); }
+.showcase p { max-width: 34ch; font-size: clamp(1.25rem, 2.2vw, 1.625rem); line-height: 1.45; }
+.showcase .trade { font-weight: 600; }
+
+.credits { margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 1rem; color: var(--grey); }
+.credits h3 { font-size: 1.25rem; margin-bottom: 6px; }
+.credits ul { margin: 8px 0 0; padding-left: 20px; }
+.credits li { padding: 4px 0; }
 
 /* ---------- 7. Completed work ---------- */
 .jobs { display: grid; gap: 36px; }
@@ -154,9 +169,6 @@ legend { padding: 0; margin-bottom: 6px; }
 
 /* ---------- 12. Bigger screens: phone styles above, extra room below ---------- */
 @media (min-width: 700px) {
-  .services { grid-template-columns: 1fr 1fr; column-gap: 48px; }
-  .services li { grid-template-columns: 150px 1fr; padding: 30px 0; }
-  .services li:last-child:nth-child(odd) { grid-column: 1 / -1; } /* A leftover last item fills the row. */
   .jobs { grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
   .steps { grid-template-columns: 1fr 1fr; gap: 40px 48px; }
   .person { grid-template-columns: 300px 1fr; gap: 48px; }
@@ -168,6 +180,8 @@ legend { padding: 0; margin-bottom: 6px; }
   .section { padding: 96px 0; }
   .section-head { margin-bottom: 48px; }
   .title-strip { padding: 64px 0; }
+  .showcase { gap: 150px; }
+  .showcase li { gap: 36px; }
   .menu-button { display: none !important; }
   .menu, .menu.open { display: flex; gap: 26px; position: static; padding: 0; border: 0; margin-right: 18px; }
   .hero { display: grid; grid-template-columns: 1fr 48%; min-height: 610px; }
@@ -182,4 +196,5 @@ legend { padding: 0; margin-bottom: 6px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .draw { animation: none; }
+  .showcase img { transform: none; }
 }
