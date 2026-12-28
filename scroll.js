@@ -1,6 +1,6 @@
-// ---------- Services: photo and words drift together as you scroll ----------
+// ---------- Services and About us: photo and words drift together as you scroll ----------
 // This file works out how far apart they should be. style.css does the moving.
-const services = Array.from(document.querySelectorAll(".showcase li"));
+const services = Array.from(document.querySelectorAll(".showcase li, .projects li"));
 const closest = services.map(() => 1); // 1 is far apart, 0 is together.
 let waiting = false;
 

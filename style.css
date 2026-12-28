@@ -146,7 +146,14 @@ svg { display: block; width: 100%; height: auto; }
 .intro li { padding: 12px 0; border-top: 1px solid var(--line); }
 .projects { margin: 0; padding: 0; list-style: none; border-bottom: 2px solid var(--ink); }
 .projects li { display: grid; gap: 16px; padding: 28px 0; border-top: 2px solid var(--ink); }
-.projects li > div { display: grid; gap: 10px; align-content: start; }
+.projects img { display: block; width: 100%; height: auto; }
+.about-job { display: grid; gap: 10px; align-content: center; }
+/* A small version of the Services drift: each side moves in by 32px. Try 16px or 60px. */
+#projects { overflow-x: clip; }
+.projects { --distance: 32px; }
+.projects img, .about-job { opacity: calc(1 - var(--apart, 0) * .7); transition: transform .35s ease-out, opacity .35s ease-out; }
+.projects img { transform: translateX(calc(var(--apart, 0) * -1 * var(--distance))); }
+.about-job { transform: translateX(calc(var(--apart, 0) * var(--distance))); }
 .projects h3 { font-size: 2.125rem; }
 .projects .trade { font-weight: 600; }
 
@@ -201,7 +208,7 @@ legend { padding: 0; margin-bottom: 6px; }
   .steps { grid-template-columns: 1fr 1fr; gap: 40px 48px; }
   .intro { grid-template-columns: 1fr 1fr; gap: 48px; }
   .intro-text { align-content: center; }
-  .projects li { grid-template-columns: 1fr 1.4fr; gap: 48px; padding: 36px 0; }
+  .projects li { grid-template-columns: 1fr 1.25fr; gap: 48px; padding: 36px 0; }
   form { padding: 36px; margin: 0; }
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
 }
@@ -234,5 +241,5 @@ legend { padding: 0; margin-bottom: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .showcase img, .words { transform: none; } /* Fade in without moving. */
+  .showcase img, .words, .projects img, .about-job { transform: none; } /* Fade in without moving. */
 }
