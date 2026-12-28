@@ -8,15 +8,22 @@
   <meta property="og:title" content="Land Surveyors Gold Coast | Pegline Surveys">
   <meta property="og:description" content="Pegline Surveys measures, marks out and checks civil, road, rail and building projects across the Gold Coast. Request a quote.">
   <meta property="og:type" content="website">
+  <!-- The picture and address used when someone shares the link. These need the full web address. -->
+  <meta property="og:url" content="https://storminwindow.github.io/pegline-surveys/">
+  <meta property="og:image" content="https://storminwindow.github.io/pegline-surveys/images/link-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pegline Surveys: 3D ground model with a road marked through it">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:locale" content="en_AU">
 
   <!-- This is a sample site, so ask search engines not to list it. -->
   <meta name="robots" content="noindex">
 
   <!-- Raise the ?v= number after changing a file, so browsers fetch the new one. -->
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
-<body>
+<body class="has-call-bar">
   <a class="skip button" href="#main">Skip to content</a>
 
   <!-- Shapes drawn once here, then reused below with <use>. -->
@@ -60,10 +67,34 @@
           <a class="button main" href="contact.html">Request a quote</a>
           <a class="button" href="services.html">Our services</a>
         </div>
-        <p class="rego muted">Made-up business: a real one would show its surveyor registration here.</p>
       </div>
       <div class="hero-plan dark">
         <img src="images/ground-model.svg" width="600" height="345" alt="3D model of hilly ground, with a new road and survey points marked along it">
+      </div>
+    </section>
+
+    <!-- TRUST STRIP: made-up examples. A real business must use its own true details. -->
+    <section class="trust mist" aria-labelledby="trust-title">
+      <div class="wrap">
+        <h2 class="trust-title" id="trust-title">Why choose us <span>(example details for a made-up business)</span></h2>
+        <ul>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.500 8 8 9 4.500-1 8-4 8-9V6zM8.500 12l2.500 2.500 4.500-5"/></svg>
+            <div><strong>Registered surveyors</strong><p>Registration number goes here</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 18 0zM12 12v6a2 2 0 0 0 4 0M12 3v0"/></svg>
+            <div><strong>Fully insured</strong><p>Public liability and professional indemnity</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.500 2"/></svg>
+            <div><strong>15 years on site</strong><p>Civil, road, rail and building work</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4zM8 9h8M8 12h5"/></svg>
+            <div><strong>Reply in one business day</strong><p>By phone, text or email</p></div>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -181,7 +212,13 @@
     </div>
   </footer>
 
-  <script src="menu.js?v=8"></script>
-  <script src="slider.js?v=8"></script>
+  <!-- PHONE BAR: stays at the bottom of the screen on phones only. The Contact page doesn't need it. -->
+  <div class="call-bar dark">
+    <a class="button main" href="tel:+61491570006">Call us</a>
+    <a class="button" href="contact.html">Get a quote</a>
+  </div>
+
+  <script src="menu.js?v=9"></script>
+  <script src="slider.js?v=9"></script>
 </body>
 </html>
